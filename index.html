@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>My Favourite 100 Songs 🎵</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #141e30, #243b55);
+        min-height: 100vh;
+        color: white;
+    }
+
+    /* ================= HEADER ================= */
+
+    header {
+        text-align: center;
+        padding: 45px 20px;
+        background: rgba(0, 0, 0, 0.30);
+    }
+
+    header h1 {
+        font-size: 38px;
+        margin-bottom: 10px;
+    }
+
+    header p {
+        color: #dcdcdc;
+        font-size: 17px;
+    }
+
+    /* ================= CONTAINER ================= */
+
+    .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+        padding: 30px 0;
+    }
+
+    /* ================= PLAYER ================= */
+
+    .player-box {
+        display: none;
+        margin-bottom: 30px;
+        background: rgba(0, 0, 0, 0.50);
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .player-box.active {
+        display: block;
+    }
+
+    .player-title {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .player-title h2 {
+        font-size: 24px;
+        margin-bottom: 5px;
+    }
+
+    .player-title p {
+        color: #ccc;
+        font-size: 16px;
+    }
+
+    .youtube-container {
+        position: relative;
+        width: 100%;
+        max-width: 900px;
+        margin: auto;
+        aspect-ratio: 16 / 9;
+        background: #000;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    #youtubePlayer {
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+    }
+
+    /* ================= PLAYER BUTTONS ================= */
+
+    .player-controls {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+    }
+
+    /* ================= BUTTON ================= */
+
+    button {
+        border: none;
+        padding: 12px 20px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    .control-btn {
+        background: white;
+        color: #243b55;
+    }
+
+    .control-btn:hover {
+        background: #ff4b5c;
+        color: white;
+    }
+
+    .youtube-link {
+        background: #ff0000;
+        color: white;
+    }
+
+    .youtube-link:hover {
+        background: #cc0000;
+    }
+
+    /* ================= SEARCH ================= */
+
+    .controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+    }
+
+    #search {
+        width: 320px;
+        padding: 13px 18px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        outline: none;
+    }
+
+    /* ================= FILTER ================= */
+
+    .filter-btn {
+        background: white;
+        color: #243b55;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+        background: #ff4b5c;
+        color: white;
+    }
+
+    /* ================= SONG GRID ================= */
+
+    .song-grid {
+        display: grid;
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(280px, 1fr)
+        );
+        gap: 20px;
+    }
+
+    /* ================= SONG CARD ================= */
+
+    .song-card {
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        transition: 0.3s;
+    }
+
+    .song-card:hover {
+        transform: translateY(-7px);
+        background: rgba(255, 255, 255, 0.18);
+    }
+
+    .song-number {
+        color: #ffcc00;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .song-card h3 {
+        margin: 10px 0;
+        font-size: 19px;
+    }
+
+    .artist {
+        color: #dddddd;
+        margin-bottom: 12px;
+    }
+
+    .language {
+        display: inline-block;
+        padding: 5px 12px;
+        background: #ff4b5c;
+        border-radius: 15px;
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+
+    /* ================= PLAY BUTTON ================= */
+
+    .play-btn {
+        width: 100%;
+        background: #ff0000;
+        color: white;
+    }
+
+    .play-btn:hover {
+        background: #cc0000;
+    }
+
+    /* ================= UNAVAILABLE ================= */
+
+    .unavailable {
+        width: 100%;
+        background: #555;
+        color: #ddd;
+        cursor: not-allowed;
+    }
+
+    .unavailable:hover {
+        transform: none;
+        background: #555;
+    }
+
+    /* ================= NO RESULT ================= */
+
+    #noResult {
+        display: none;
+        text-align: center;
+        font-size: 20px;
+        padding: 30px;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer {
+        text-align: center;
+        padding: 25px;
+        margin-top: 30px;
+        background: rgba(0, 0, 0, 0.30);
+        color: #ccc;
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 600px) {
+
+        header h1 {
+            font-size: 28px;
+        }
+
+        #search {
+            width: 100%;
+        }
+
+        .container {
+            width: 95%;
+        }
+
+        .song-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .player-title h2 {
+            font-size: 20px;
+        }
+
+        .player-controls button {
+            width: 100%;
+        }
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header>
+
+```
+<h1>🎵 My Favourite 100 Songs</h1>
+
+<p>Bangla • Hindi • English</p>
+```
+
+</header>
+
+<div class="container">
+
+```
+<!-- =================================================
+     YOUTUBE PLAYER
+================================================= -->
+
+<div
+    class="player-box"
+    id="playerBox">
+
+    <div class="player-title">
+
+        <h2 id="playerSongTitle">
+            Select a Song
+        </h2>
+
+        <p id="playerArtist">
+            Choose a song below
+        </p>
+
+    </div>
+
+
+    <div class="youtube-container">
+
+        <iframe
+            id="youtubePlayer"
+            src=""
+            title="YouTube Music Player"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+
+    </div>
+
+
+    <div class="player-controls">
+
+        <button
+            class="control-btn"
+            onclick="previousSong()">
+            ⏮ Previous
+        </button>
+
+        <button
+            class="control-btn"
+            onclick="nextSong()">
+            Next ⏭
+        </button>
+
+        <button
+            class="control-btn"
+            onclick="stopSong()">
+            ■ Stop
+        </button>
+
+        <button
+            class="youtube-link"
+            onclick="openYouTube()">
+            ▶ Open YouTube
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =================================================
+     SEARCH + FILTER
+================================================= -->
+
+<div class="controls">
+
+    <input
+        type="text"
+        id="search"
+        placeholder="🔍 Search song or artist..."
+        oninput="searchSongs()"
+    >
+
+
+    <button
+        class="filter-btn active"
+        onclick="filterSongs('All', this)">
+        All
+    </button>
+
+
+    <button
+        class="filter-btn"
+        onclick="filterSongs('Bangla', this)">
+        🇧🇩 Bangla
+    </button>
+
+
+    <button
+        class="filter-btn"
+        onclick="filterSongs('Hindi', this)">
+        🇮🇳 Hindi
+    </button>
+
+
+    <button
+        class="filter-btn"
+        onclick="filterSongs('English', this)">
+        🌍 English
+    </button>
+
+</div>
+
+
+<!-- =================================================
+     SONG LIST
+================================================= -->
+
+<div
+    class="song-grid"
+    id="songList">
+</div>
+
+
+<div id="noResult">
+    😔 No songs found!
+</div>
+```
+
+</div>
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+```
+❤️ My Favourite Music Collection
+
+<br><br>
+
+🎵 YouTube Embedded Player
+```
+
+</footer>
+
+<script>
+
+/* =====================================================
+   SONG DATABASE
+
+   IMPORTANT:
+   Put the COMPLETE YouTube URL in "youtube".
+
+   Example:
+
+   youtube:
+   "https://www.youtube.com/watch?v=2Vv-BfVoq4g"
+
+   The website automatically extracts the video ID.
+
+===================================================== */
+
+const songs = [
+
+    /* =================================================
+       ENGLISH SONGS
+    ================================================= */
+
+    {
+        title: "Perfect",
+        artist: "Ed Sheeran",
+        language: "English",
+        youtube: "https://youtu.be/yRZQAd5S30k?si=FW9fYFXNFzvIqYe9"
+    },
+
+    {
+        title: "Shape of You",
+        artist: "Ed Sheeran",
+        language: "English",
+        youtube: "https://youtu.be/elkYGP7V9R8?si=PhWPLmQyP7y-R7Xw"
+    },
+
+    {
+        title: "Thinking Out Loud",
+        artist: "Ed Sheeran",
+        language: "English",
+        youtube: "https://www.youtube.com/watch?v=lp-EO5I60KA"
+    },
+
+    {
+        title: "Photograph",
+        artist: "Ed Sheeran",
+        language: "English",
+        youtube: "https://www.youtube.com/watch?v=nSDgHBxUbVQ"
+    },
+
+    {
+        title: "Someone You Loved",
+        artist: "Lewis Capaldi",
+        language: "English",
+        youtube: "https://www.youtube.com/watch?v=zABLecsR5UE"
+    },
+
+    {
+        title: "Let Me Down Slowly",
+        artist: "Alec Benjamin",
+        language: "English",
+        youtube: "https://www.youtube.com/watch?v=50VNCymT-Cs"
+    },
+
+    {
+        title: "Until I Found You",
+        artist: "Stephen Sanchez",
+        language: "English",
+        youtube: "https://www.youtube.com/watch?v=GxldQ9eX2wo"
+    },
+
+    {
+        title: "Lovely",
+        artist: "Billie Eilish & Khalid",
+        language: "English",
+        youtube: "https://www.youtube.com/watch?v=V1Pl8CzNzCw"
+    },
+
+    {
+        title: "See You Again",
+        artist: "Wiz Khalifa ft. Charlie Puth",
+        language: "English",
+        youtube: "https://www.youtube.com/watch?v=RgKAFK5djSk"
+    },
+
+    {
+        title: "Counting Stars",
+        artist: "OneRepublic",
+        language: "English",
+        youtube: "https://www.youtube.com/watch?v=hT_nvWreIhg"
+    },
+
+    {
+        title: "Just The Way You Are",
+        artist: "Bruno Mars",
+        language: "English",
+        youtube: "https://www.youtube.com/watch?v=LjhCEhWiKXk"
+    },
+
+    {
+        title: "Wake Me Up",
+        artist: "Avicii",
+        language: "English",
+        youtube: "https://www.youtube.com/watch?v=IcrbM1l_BoI"
+    },
+
+    {
+        title: "Despacito",
+        artist: "Luis Fonsi ft. Daddy Yankee",
+        language: "English",
+        youtube: "https://www.youtube.com/watch?v=kJQP7kiw5Fk"
+    },
+
+    {
+        title: "Havana",
+        artist: "Camila Cabello",
+        language: "English",
+        youtube: "https://www.youtube.com/watch?v=HCjNJDNzw8Y"
+    },
+
+    {
+        title: "Girls Like You",
+        artist: "Maroon 5",
+        language: "English",
+        youtube: "https://www.youtube.com/watch?v=aJOTlE1K90k"
+    },
+
+
+    /* =================================================
+       HINDI SONGS
+    ================================================= */
+
+    {
+        title: "Tum Hi Ho",
+        artist: "Arijit Singh",
+        language: "Hindi",
+        youtube: "https://www.youtube.com/watch?v=Umqb9KENgmk"
+    },
+
+    {
+        title: "Channa Mereya",
+        artist: "Arijit Singh",
+        language: "Hindi",
+        youtube: "https://www.youtube.com/watch?v=284Ov7ysmfA"
+    },
+
+    {
+        title: "Agar Tum Saath Ho",
+        artist: "Alka Yagnik & Arijit Singh",
+        language: "Hindi",
+        youtube: "https://www.youtube.com/watch?v=sK7riqg2mr4"
+    },
+
+    {
+        title: "Tera Ban Jaunga",
+        artist: "Akhil Sachdeva & Tulsi Kumar",
+        language: "Hindi",
+        youtube: "https://www.youtube.com/watch?v=X_7G7jv8f7M"
+    },
+
+    {
+        title: "Khairiyat",
+        artist: "Arijit Singh",
+        language: "Hindi",
+        youtube: "https://www.youtube.com/watch?v=hoNb6HuNmU0"
+    },
+
+    {
+        title: "Apna Bana Le",
+        artist: "Arijit Singh",
+        language: "Hindi",
+        youtube: "https://www.youtube.com/watch?v=ElZfdU54Cp8"
+    },
+
+    {
+        title: "Kesariya",
+        artist: "Arijit Singh",
+        language: "Hindi",
+        youtube: "https://www.youtube.com/watch?v=BddP6PYo2gs"
+    },
+
+
+    /* =================================================
+       BANGLA SONGS
+
+       Add a YouTube URL to each "youtube" field.
+       ================================================= */
+
+    {
+        title: "Amake Amar Moto Thakte Dao",
+        artist: "Anupam Roy",
+        language: "Bangla",
+        youtube: ""
+    },
+
+    {
+        title: "Bojhena Shey Bojhena",
+        artist: "Arijit Singh",
+        language: "Bangla",
+        youtube: ""
+    },
+
+    {
+        title: "Mon Majhi Re",
+        artist: "Arijit Singh",
+        language: "Bangla",
+        youtube: ""
+    },
+
+    {
+        title: "Tumi Jake Bhalobasho",
+        artist: "Anupam Roy",
+        language: "Bangla",
+        youtube: ""
+    },
+
+    {
+        title: "Shey Je Boshe Ache",
+        artist: "Arnob",
+        language: "Bangla",
+        youtube: ""
+    },
+
+    {
+        title: "Ekta Gopon Kotha",
+        artist: "Topu",
+        language: "Bangla",
+        youtube: ""
+    }
+
+];
+
+
+/* =====================================================
+   CURRENT SONG
+===================================================== */
+
+let currentSong = -1;
+
+
+/* =====================================================
+   CURRENT FILTER
+===================================================== */
+
+let currentFilter = "All";
+
+
+/* =====================================================
+   GET YOUTUBE VIDEO ID
+===================================================== */
+
+function getYouTubeID(url) {
+
+    if (!url) {
+        return "";
+    }
+
+    url = url.trim();
+
+    /*
+       If the user already entered
+       only the video ID.
+    */
+
+    if (
+        !url.includes("youtube.com") &&
+        !url.includes("youtu.be")
+    ) {
+        return url;
+    }
+
+
+    /*
+       Normal YouTube URL
+       youtube.com/watch?v=VIDEO_ID
+    */
+
+    try {
+
+        const parsedURL =
+            new URL(url);
+
+
+        if (
+            parsedURL.hostname.includes(
+                "youtube.com"
+            )
+        ) {
+
+            const id =
+                parsedURL.searchParams.get("v");
+
+            if (id) {
+                return id;
+            }
+
+
+            /*
+               Embedded URL
+            */
+
+            const parts =
+                parsedURL.pathname.split("/");
+
+
+            const embedIndex =
+                parts.indexOf("embed");
+
+
+            if (
+                embedIndex !== -1 &&
+                parts[embedIndex + 1]
+            ) {
+
+                return parts[
+                    embedIndex + 1
+                ];
+
+            }
+
+        }
+
+
+        /*
+           youtu.be/VIDEO_ID
+        */
+
+        if (
+            parsedURL.hostname ===
+            "youtu.be"
+        ) {
+
+            return parsedURL.pathname
+                .replace("/", "")
+                .split("?")[0];
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Invalid YouTube URL:",
+            error
+        );
+
+    }
+
+
+    return "";
+}
+
+
+/* =====================================================
+   DISPLAY SONGS
+===================================================== */
+
+function displaySongs(songArray = songs) {
+
+    const songList =
+        document.getElementById(
+            "songList"
+        );
+
+
+    songList.innerHTML = "";
+
+
+    if (songArray.length === 0) {
+
+        document.getElementById(
+            "noResult"
+        ).style.display = "block";
+
+        return;
+    }
+
+
+    document.getElementById(
+        "noResult"
+    ).style.display = "none";
+
+
+    songArray.forEach(song => {
+
+        const originalIndex =
+            songs.indexOf(song);
+
+
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "song-card";
+
+
+        const youtubeID =
+            getYouTubeID(
+                song.youtube
+            );
+
+
+        let buttonHTML;
+
+
+        if (youtubeID) {
+
+            buttonHTML = `
+
+                <button
+                    class="play-btn"
+                    onclick="playSong(${originalIndex})">
+
+                    ▶ Play Song
+
+                </button>
+
+            `;
+
+        } else {
+
+            buttonHTML = `
+
+                <button
+                    class="unavailable"
+                    disabled>
+
+                    ⚠ YouTube Link Missing
+
+                </button>
+
+            `;
+
+        }
+
+
+        card.innerHTML = `
+
+            <div class="song-number">
+                #${originalIndex + 1}
+            </div>
+
+            <h3>
+                ${escapeHTML(song.title)}
+            </h3>
+
+            <div class="artist">
+                🎤 ${escapeHTML(song.artist)}
+            </div>
+
+            <span class="language">
+                ${escapeHTML(song.language)}
+            </span>
+
+            ${buttonHTML}
+
+        `;
+
+
+        songList.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+
+    div.textContent =
+        text;
+
+
+    return div.innerHTML;
+
+}
+
+
+/* =====================================================
+   PLAY SONG
+===================================================== */
+
+function playSong(index) {
+
+    const song =
+        songs[index];
+
+
+    if (!song) {
+        return;
+    }
+
+
+    const videoID =
+        getYouTubeID(
+            song.youtube
+        );
+
+
+    if (!videoID) {
+
+        alert(
+            "YouTube video link is missing for:\n\n" +
+            song.title
+        );
+
+        return;
+    }
+
+
+    currentSong =
+        index;
+
+
+    /*
+       Update title
+    */
+
+    document.getElementById(
+        "playerSongTitle"
+    ).textContent =
+        song.title;
+
+
+    document.getElementById(
+        "playerArtist"
+    ).textContent =
+        song.artist;
+
+
+    /*
+       Show player
+    */
+
+    document.getElementById(
+        "playerBox"
+    ).classList.add("active");
+
+
+    /*
+       YouTube embed URL
+    */
+
+    const youtubeURL =
+        "https://www.youtube.com/embed/" +
+        encodeURIComponent(videoID) +
+        "?autoplay=1" +
+        "&rel=0" +
+        "&playsinline=1" +
+        "&controls=1";
+
+
+    /*
+       Load video
+    */
+
+    const player =
+        document.getElementById(
+            "youtubePlayer"
+        );
+
+
+    player.src =
+        youtubeURL;
+
+
+    /*
+       Scroll to player
+    */
+
+    document.getElementById(
+        "playerBox"
+    ).scrollIntoView({
+
+        behavior: "smooth",
+
+        block: "center"
+
+    });
+
+}
+
+
+/* =====================================================
+   OPEN YOUTUBE
+===================================================== */
+
+function openYouTube() {
+
+    if (currentSong === -1) {
+
+        alert(
+            "Please select a song first."
+        );
+
+        return;
+    }
+
+
+    const song =
+        songs[currentSong];
+
+
+    const videoID =
+        getYouTubeID(
+            song.youtube
+        );
+
+
+    if (!videoID) {
+
+        alert(
+            "YouTube video link is missing."
+        );
+
+        return;
+    }
+
+
+    window.open(
+        "https://www.youtube.com/watch?v=" +
+        videoID,
+        "_blank"
+    );
+
+}
+
+
+/* =====================================================
+   STOP SONG
+===================================================== */
+
+function stopSong() {
+
+    const player =
+        document.getElementById(
+            "youtubePlayer"
+        );
+
+
+    player.src = "";
+
+
+    document.getElementById(
+        "playerBox"
+    ).classList.remove(
+        "active"
+    );
+
+
+    currentSong = -1;
+
+}
+
+
+/* =====================================================
+   NEXT SONG
+===================================================== */
+
+function nextSong() {
+
+    if (songs.length === 0) {
+        return;
+    }
+
+
+    if (currentSong === -1) {
+
+        playSong(0);
+
+        return;
+    }
+
+
+    let next =
+        currentSong + 1;
+
+
+    if (next >= songs.length) {
+
+        next = 0;
+
+    }
+
+
+    playSong(next);
+
+}
+
+
+/* =====================================================
+   PREVIOUS SONG
+===================================================== */
+
+function previousSong() {
+
+    if (songs.length === 0) {
+        return;
+    }
+
+
+    if (currentSong === -1) {
+
+        playSong(0);
+
+        return;
+    }
+
+
+    let previous =
+        currentSong - 1;
+
+
+    if (previous < 0) {
+
+        previous =
+            songs.length - 1;
+
+    }
+
+
+    playSong(previous);
+
+}
+
+
+/* =====================================================
+   FILTER SONGS
+===================================================== */
+
+function filterSongs(
+    language,
+    button
+) {
+
+    currentFilter =
+        language;
+
+
+    document
+        .querySelectorAll(
+            ".filter-btn"
+        )
+        .forEach(btn => {
+
+            btn.classList.remove(
+                "active"
+            );
+
+        });
+
+
+    button.classList.add(
+        "active"
+    );
+
+
+    applySearchAndFilter();
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+function searchSongs() {
+
+    applySearchAndFilter();
+
+}
+
+
+/* =====================================================
+   SEARCH + FILTER
+===================================================== */
+
+function applySearchAndFilter() {
+
+    const search =
+        document.getElementById(
+            "search"
+        ).value
+        .toLowerCase()
+        .trim();
+
+
+    const filteredSongs =
+        songs.filter(song => {
+
+            const matchesLanguage =
+                currentFilter === "All" ||
+                song.language ===
+                currentFilter;
+
+
+            const matchesSearch =
+                song.title
+                    .toLowerCase()
+                    .includes(search) ||
+
+                song.artist
+                    .toLowerCase()
+                    .includes(search) ||
+
+                song.language
+                    .toLowerCase()
+                    .includes(search);
+
+
+            return (
+                matchesLanguage &&
+                matchesSearch
+            );
+
+        });
+
+
+    displaySongs(
+        filteredSongs
+    );
+
+}
+
+
+/* =====================================================
+   START WEBSITE
+===================================================== */
+
+displaySongs();
+
+</script>
+
+</body>
+</html>
